@@ -1,0 +1,29 @@
+public class Peso20Dispenser implements DispenseChain {
+    private DispenseChain chain;
+
+    @Override
+    public void setNextChain(DispenseChain nextChain) {
+        this.chain = nextChain;
+    }
+    @Override
+    public void dispense(Currency cur) {
+        if (cur.getAmount() >= 20) {
+            int num = cur.getAmount() / 20;
+            int remainder = cur.getAmount() % 20;
+            System.out.println("Dispensing " + num + " 20 bills");
+            if (remainder != 0) {
+                if (this.chain != null) {
+                    this.chain.dispense(new Currency(remainder));
+                } else {
+                    System.out.println("Cannot dispense the remaining amount: " + remainder);
+                }
+            }
+        } else {
+            if (this.chain != null) {
+                this.chain.dispense(cur);
+            } else {
+                System.out.println("Cannot dispense the remaining amount: " + cur.getAmount());
+            }
+        }
+    }
+}
